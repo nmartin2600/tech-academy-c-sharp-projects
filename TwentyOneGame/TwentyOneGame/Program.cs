@@ -1,22 +1,19 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
+using Casino;
+using Casino.TwentyOne;
 
 namespace TwentyOne
 {
-    internal class Program
+    public class Program
     {
         static void Main(string[] args)
         {
-            DateTime yearOfBirth = new DateTime(1995, 5, 23, 8, 32, 45);
-            DateTime yearOfGraduation = new DateTime(2013, 6, 1, 16, 34, 22);
-            TimeSpan ageAtGraduation = yearOfGraduation - yearOfBirth;
-
+            const string casinoName = "Foxwoods Casino";
             // Prompt user to enter their name and store as string
-            Console.WriteLine("Welcome to the casino, please enter your name:");
+            Console.WriteLine("Welcome to {0}, please enter your name:", casinoName);
             string playerName = Console.ReadLine();
             Console.WriteLine("\n");
             // Prompt user to enter the amount of money they have and store as int
@@ -33,9 +30,18 @@ namespace TwentyOne
             // If the user answers "yes"
             if (answer == "yes")
             {
-                // Create a new Player object using provided name and amount of money
+                // Create a new instance of Player using provided name and amount of money
                 Player p = new Player(playerName, bank);
-                // Create a new Game object as child class of TwentyOneGame
+                // Create a unique GUID for the player
+                p.Id = Guid.NewGuid();
+                // Log the player's ID and the current date/time
+                using (StreamWriter file =
+                    new StreamWriter(@"C:\Users\nicho\Desktop\Academy\Course 11 - C# and .NET\tech-academy-c-sharp-projects\tech-academy-c-sharp-projects\TwentyOneGame\log\log.txt", true))
+                {
+                    file.WriteLine(DateTime.Now);
+                    file.WriteLine(p.Id + "/n");
+                }
+                // Create a new instance of TwentyOneGame
                 Game g = new TwentyOneGame();
                 // Add player to list of players within the Game object
                 g += p;

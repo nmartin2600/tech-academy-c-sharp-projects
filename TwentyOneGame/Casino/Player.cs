@@ -4,9 +4,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace TwentyOne
+namespace Casino
 {
-    internal class Player
+    public class Player
     {
         private List<Card> _hand = new List<Card>();
         public List<Card> Hand { get { return _hand; } set { _hand = value; } }
@@ -15,6 +15,12 @@ namespace TwentyOne
         public string Name { get; set; }
         public bool isPlayingNow { get; set; }
         public bool Stay { get; set; }
+        public Guid Id { get; set; }
+
+        public Player(string name) : this(name, 100)
+        {
+
+        }
 
         public Player(string name, int initialBalance)
         {

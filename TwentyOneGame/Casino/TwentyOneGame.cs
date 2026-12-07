@@ -1,10 +1,11 @@
-﻿using System;
+﻿using Casino.Interfaces;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace TwentyOne
+namespace Casino.TwentyOne
 {
-    internal class TwentyOneGame : Game, IWalkAway
+    public class TwentyOneGame : Game, IWalkAway
     {
         public TwentyOneDealer Dealer { get; set; }
 

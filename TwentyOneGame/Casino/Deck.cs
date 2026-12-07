@@ -1,9 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace TwentyOne
+namespace Casino
 {
-    internal class Deck
+    public class Deck
     {
         private List<Card> _cards = new List<Card>();
         public List<Card> Cards { get { return _cards; } set { _cards = value; } }

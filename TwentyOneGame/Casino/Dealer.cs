@@ -5,9 +5,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace TwentyOne
+namespace Casino
 {
-    internal class Dealer
+    public class Dealer
     {
         public string Name { get; set; }
         public Deck Deck { get; set; }
@@ -15,6 +15,7 @@ namespace TwentyOne
 
         public Dealer()
         {
+            Name = "Dealer";
             Deck = new Deck();
             Balance = 0;
         }

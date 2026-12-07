@@ -1,9 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace TwentyOne
+namespace Casino
 {
-    internal abstract class Game
+    public abstract class Game
     {
         private List<Player> _players = new List<Player>();
         private Dictionary<Player, int> _bets = new Dictionary<Player, int>();
